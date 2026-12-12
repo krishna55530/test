@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chess - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="panel">
+        <h1>Chess</h1>
+        <h2>Login or create an account</h2>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" required>
+
+            <div class="buttons">
+                <button type="submit">Login</button>
+                <button type="button" id="create">Create account</button>
+            </div>
+        </form>
+        <p id="message"></p>
+    </main>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+
+        // Send the login or registration details to the server.
+        async function account(url) {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = result.error;
+                    return;
+                }
+
+                localStorage.setItem("chessUsername", result.username);
+                location.href = "menu.html";
+            } catch {
+                message.textContent = "Could not connect to the server.";
+            }
+        }
+
+        form.onsubmit = event => {
+            event.preventDefault();
+            account("/api/login");
+        };
+
+        document.getElementById("create").onclick = () => account("/api/register");
+    </script>
+</body>
+</html>

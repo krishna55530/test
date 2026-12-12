@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chess - Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="panel">
+        <h1>Chess</h1>
+        <p id="welcome"></p>
+        <button onclick="location.href='board.html?mode=pve'">Play computer (random moves)</button>
+        <button onclick="location.href='board.html?mode=pvp'">Online multiplayer</button>
+        <button id="logout" class="secondary">Log out</button>
+    </main>
+
+    <script>
+        const username = localStorage.getItem("chessUsername");
+
+        if (!username) location.href = "index.html";
+        document.getElementById("welcome").textContent = "Logged in as " + username;
+
+        document.getElementById("logout").onclick = () => {
+            localStorage.removeItem("chessUsername");
+            location.href = "index.html";
+        };
+    </script>
+</body>
+</html>
